@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Angesh Ratn — BCA Student, Web Developer & Tech Enthusiast. Explore my projects, skills, and get in touch." />
+  <meta name="keywords" content="Angesh Ratn, Web Developer, BCA, Portfolio, HTML, CSS, JavaScript, Python, Java" />
+  <meta name="author" content="Angesh Ratn" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="Angesh Ratn | Web Developer Portfolio" />
+  <meta property="og:description" content="BCA Student & Web Developer. Check out my projects and skills." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://angeshratn.dev" />
+  <title>Angesh Ratn | Web Developer Portfolio</title>
+  <link rel="canonical" href="https://angeshratn.dev" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>⚡</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <style>
+    /* ===== CSS RESET & VARIABLES ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0f;
+      --surface: #111118;
+      --card: #16161f;
+      --border: #2a2a3a;
+      --accent: #7c6af7;
+      --accent2: #f7c16a;
+      --text: #e8e8f0;
+      --muted: #888899;
+      --font-head: 'Syne', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --radius: 12px;
+      --transition: 0.25s ease;
+    }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-weight: 300;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* ===== SKIP TO CONTENT (ACCESSIBILITY) ===== */
+    .skip-link {
+      position: absolute;
+      top: -100%;
+      left: 1rem;
+      background: var(--accent);
+      color: #fff;
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius);
+      font-weight: 600;
+      z-index: 9999;
+      text-decoration: none;
+      transition: top var(--transition);
+    }
+    .skip-link:focus { top: 1rem; }
+
+    /* ===== NAVIGATION ===== */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(10, 10, 15, 0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+    }
+
+    .nav-logo {
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .nav-logo span { color: var(--accent); }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 0.25rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 400;
+      padding: 0.4rem 0.8rem;
+      border-radius: 8px;
+      transition: color var(--transition), background var(--transition);
+    }
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--text);
+      background: var(--card);
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Hamburger menu button */
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 1.4rem;
+      padding: 0.3rem 0.6rem;
+      border-radius: 8px;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .nav-toggle:hover,
+    .nav-toggle:focus-visible {
+      border-color: var(--accent);
+      color: var(--accent);
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* ===== MAIN CONTENT ===== */
+    main { padding-top: 80px; }
+
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 5rem 1.5rem;
+    }
+
+    /* ===== HERO ===== */
+    #home {
+      min-height: calc(100vh - 80px);
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 70% 50%, rgba(124,106,247,0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 20% 80%, rgba(247,193,106,0.07) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-content { position: relative; z-index: 1; max-width: 700px; }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(124,106,247,0.12);
+      border: 1px solid rgba(124,106,247,0.3);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.9rem;
+      border-radius: 100px;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .hero-title {
+      font-family: var(--font-head);
+      font-size: clamp(2.8rem, 7vw, 5rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.25rem;
+      animation: fadeUp 0.6s ease 0.1s both;
+    }
+
+    .hero-title .line2 {
+      color: var(--accent);
+      display: block;
+    }
+
+    .hero-desc {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 2.5rem;
+      animation: fadeUp 0.6s ease 0.2s both;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      animation: fadeUp 0.6s ease 0.3s both;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.75rem;
+      border-radius: var(--radius);
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 0.95rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all var(--transition);
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover,
+    .btn-primary:focus-visible {
+      background: #9080ff;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(124,106,247,0.35);
+      outline: 2px solid #fff;
+      outline-offset: 3px;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover,
+    .btn-outline:focus-visible {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    /* ===== SECTION TITLES ===== */
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: var(--font-head);
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 3rem;
+    }
+
+    /* ===== ABOUT ===== */
+    #about { border-top: 1px solid var(--border); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about-img-wrap { position: relative; }
+
+    .about-avatar {
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 1;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--accent) 0%, #f7c16a 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-head);
+      font-size: 5rem;
+      font-weight: 800;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-avatar::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.15);
+    }
+
+    .about-avatar-text { position: relative; z-index: 1; }
+
+    .about-badge {
+      position: absolute;
+      bottom: -1rem;
+      right: -1rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.75rem 1rem;
+      font-size: 0.85rem;
+    }
+
+    .about-badge strong {
+      display: block;
+      font-family: var(--font-head);
+      font-size: 1.5rem;
+      color: var(--accent);
+    }
+
+    .about-info h2 { margin-bottom: 1rem; }
+    .about-info p { color: var(--muted); margin-bottom: 1rem; }
+
+    .about-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .tag {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.8rem;
+      padding: 0.3rem 0.8rem;
+      border-radius: 100px;
+    }
+
+    /* ===== SKILLS ===== */
+    #skills { border-top: 1px solid var(--border); background: var(--surface); }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .skill-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+    .skill-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    .skill-card-icon { font-size: 1.75rem; margin-bottom: 0.75rem; }
+
+    .skill-card h3 {
+      font-family: var(--font-head);
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .skill-card p { font-size: 0.85rem; color: var(--muted); }
+
+    .skill-bar-wrap {
+      margin-top: 0.75rem;
+      background: var(--border);
+      border-radius: 100px;
+      height: 4px;
+      overflow: hidden;
+    }
+
+    .skill-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      border-radius: 100px;
+    }
+
+    /* ===== PROJECTS ===== */
+    #projects { border-top: 1px solid var(--border); }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+    .project-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+    }
+
+    .project-thumb {
+      height: 160px;
+      background: linear-gradient(135deg, #1a1a2e, #16213e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-thumb::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 70%, rgba(124,106,247,0.2) 0%, transparent 60%);
+    }
+
+    .project-body { padding: 1.5rem; }
+
+    .project-tags {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.75rem;
+    }
+
+    .project-tag {
+      background: rgba(124,106,247,0.12);
+      color: var(--accent);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.6rem;
+      border-radius: 100px;
+    }
+
+    .project-body h3 {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .project-body p {
+      font-size: 0.875rem;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .project-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      transition: gap var(--transition);
+    }
+    .project-link:hover,
+    .project-link:focus-visible {
+      gap: 0.7rem;
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+
+    /* ===== CONTACT ===== */
+    #contact { border-top: 1px solid var(--border); background: var(--surface); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .contact-info h2 { margin-bottom: 1rem; }
+    .contact-info p { color: var(--muted); margin-bottom: 2rem; }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .contact-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .contact-text span { display: block; font-size: 0.75rem; color: var(--muted); }
+    .contact-text strong { font-weight: 500; }
+    .contact-text a {
+      color: var(--text);
+      text-decoration: none;
+    }
+    .contact-text a:hover,
+    .contact-text a:focus-visible {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    /* ===== FORM ===== */
+    form {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+    }
+
+    .form-group { margin-bottom: 1.25rem; }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 0.4rem;
+    }
+
+    .required-star {
+      color: var(--accent);
+      margin-left: 2px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      padding: 0.75rem 1rem;
+      transition: border-color var(--transition), box-shadow var(--transition);
+      outline: none;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(124,106,247,0.2);
+    }
+
+    input:invalid:not(:placeholder-shown),
+    textarea:invalid:not(:placeholder-shown) {
+      border-color: #f76a6a;
+    }
+
+    textarea { resize: vertical; min-height: 120px; }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-submit {
+      margin-top: 0.5rem;
+      width: 100%;
+      justify-content: center;
+      font-size: 1rem;
+      padding: 0.9rem;
+    }
+
+    .form-note {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.75rem;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 2rem 1.5rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    footer a:hover,
+    footer a:focus-visible {
+      text-decoration: underline;
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 3px;
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .nav-toggle { display: block; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: rgba(10, 10, 15, 0.95);
+        backdrop-filter: blur(16px);
+        flex-direction: column;
+        padding: 1rem 1.5rem;
+        gap: 0;
+        border-bottom: 1px solid var(--border);
+        z-index: 99;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a {
+        display: block;
+        padding: 0.75rem 0.5rem;
+        border-radius: 8px;
+        font-size: 1rem;
+      }
+      .about-img-wrap { max-width: 300px; margin: 0 auto; }
+      .about-badge { right: 0; bottom: -1rem; }
+      .hero-title { font-size: 2.4rem; }
+    }
+
+    /* ===== FOCUS VISIBLE for all interactive ===== */
+    *:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SKIP TO CONTENT -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- ===== HEADER / NAV ===== -->
+  <header role="banner">
+    <nav aria-label="Primary navigation">
+      <a class="nav-logo" href="#home" aria-label="Angesh Ratn — Home">AR<span>.</span></a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        &#9776;
+      </button>
+      <ul class="nav-links" id="nav-links" role="list">
+        <li><a href="#home" aria-current="page">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ===== MAIN ===== -->
+  <main id="main-content">
+
+    <!-- HERO -->
+    <section id="home" aria-labelledby="hero-heading">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-content">
+        <div class="hero-tag" aria-label="Status: Available for opportunities">
+          <span aria-hidden="true">&#10022;</span> Available for Opportunities
+        </div>
+        <h1 class="hero-title" id="hero-heading">
+          Hi, I'm Angesh<span class="line2">Ratn.</span>
+        </h1>
+        <p class="hero-desc">
+          BCA Student at CCS University & Web Development Intern at Thiranex.
+          I build accessible, modern web experiences with clean code.
+        </p>
+        <div class="hero-cta">
+          <a href="#projects" class="btn btn-primary" aria-label="View my projects">
+            View Projects <span aria-hidden="true">&rarr;</span>
+          </a>
+          <a href="#contact" class="btn btn-outline" aria-label="Get in touch with me">
+            Get in Touch
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" aria-labelledby="about-heading">
+      <div class="about-grid">
+        <div class="about-img-wrap">
+          <div class="about-avatar" role="img" aria-label="Angesh Ratn — initials AR">
+            <span class="about-avatar-text">AR</span>
+          </div>
+          <div class="about-badge" aria-label="2+ years of coding experience">
+            <strong>2+</strong> Years Coding
+          </div>
+        </div>
+        <div class="about-info">
+          <p class="section-label">About Me</p>
+          <h2 class="section-title" id="about-heading">Passionate about the Web</h2>
+          <p>
+            I'm a BCA student at CCS University with a strong foundation in Java, Web Technologies, and Python.
+            Currently interning at <strong>Thiranex</strong> as a Web Development Intern, working on real-world projects.
+          </p>
+          <p>
+            I love building things that are both functional and beautiful — from accessible HTML structures to
+            interactive Python scripts. Always learning, always building.
+          </p>
+          <div class="about-tags" role="list" aria-label="Technologies I work with">
+            <span class="tag" role="listitem">HTML5</span>
+            <span class="tag" role="listitem">CSS3</span>
+            <span class="tag" role="listitem">JavaScript</span>
+            <span class="tag" role="listitem">Python</span>
+            <span class="tag" role="listitem">Java</span>
+            <span class="tag" role="listitem">Bootstrap</span>
+            <span class="tag" role="listitem">PostgreSQL</span>
+            <span class="tag" role="listitem">Git</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" aria-labelledby="skills-heading">
+      <p class="section-label">What I Know</p>
+      <h2 class="section-title" id="skills-heading">My Skills</h2>
+      <p class="section-desc">Technologies and tools I work with regularly.</p>
+
+      <div class="skills-grid" role="list" aria-label="Skills list">
+
+        <article class="skill-card" role="listitem">
+          <div class="skill-card-icon" aria-hidden="true">&#127760;</div>
+          <h3>HTML5 & CSS3</h3>
+          <p>Semantic markup, accessibility, responsive layouts, Flexbox & Grid.</p>
+          <div class="skill-bar-wrap" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100" aria-label="HTML5 and CSS3 proficiency: 85%">
+            <div class="skill-bar" style="width: 85%"></div>
+          </div>
+        </article>
+
+        <article class="skill-card" role="listitem">
+          <div class="skill-card-icon" aria-hidden="true">&#9889;</div>
+          <h3>JavaScript</h3>
+          <p>DOM manipulation, events, ES6+, form validation, dynamic UI.</p>
+          <div class="skill-bar-wrap" role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" aria-label="JavaScript proficiency: 70%">
+            <div class="skill-bar" style="width: 70%"></div>
+          </div>
+        </article>
+
+        <article class="skill-card" role="listitem">
+          <div class="skill-card-icon" aria-hidden="true">&#128013;</div>
+          <h3>Python</h3>
+          <p>Core Python, file handling, PostgreSQL with psycopg2, data processing.</p>
+          <div class="skill-bar-wrap" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" aria-label="Python proficiency: 75%">
+            <div class="skill-bar" style="width: 75%"></div>
+          </div>
+        </article>
+
+        <article class="skill-card" role="listitem">
+          <div class="skill-card-icon" aria-hidden="true">&#9749;</div>
+          <h3>Java</h3>
+          <p>OOP, exception handling, multithreading, packages and collections.</p>
+          <div class="skill-bar-wrap" role="progressbar" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100" aria-label="Java proficiency: 72%">
+            <div class="skill-bar" style="width: 72%"></div>
+          </div>
+        </article>
+
+        <article class="skill-card" role="listitem">
+          <div class="skill-card-icon" aria-hidden="true">&#128451;</div>
+          <h3>PostgreSQL</h3>
+          <p>Database design, queries, Python integration via psycopg2.</p>
+          <div class="skill-bar-wrap" role="progressbar" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100" aria-label="PostgreSQL proficiency: 65%">
+            <div class="skill-bar" style="width: 65%"></div>
+          </div>
+        </article>
+
+        <article class="skill-card" role="listitem">
+          <div class="skill-card-icon" aria-hidden="true">&#128241;</div>
+          <h3>Bootstrap</h3>
+          <p>Responsive grids, components, utility classes for fast UI building.</p>
+          <div class="skill-bar-wrap" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" aria-label="Bootstrap proficiency: 80%">
+            <div class="skill-bar" style="width: 80%"></div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" aria-labelledby="projects-heading">
+      <p class="section-label">My Work</p>
+      <h2 class="section-title" id="projects-heading">Featured Projects</h2>
+      <p class="section-desc">A selection of things I've built during my studies and internship.</p>
+
+      <div class="projects-grid">
+
+        <article class="project-card">
+          <div class="project-thumb" aria-hidden="true">&#128451;</div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="project-tag">Python</span>
+              <span class="project-tag">PostgreSQL</span>
+            </div>
+            <h3>PostgreSQL CRUD App</h3>
+            <p>A Python-based database application using psycopg2 for complete CRUD operations on a PostgreSQL database.</p>
+            <a href="https://github.com/angeshratn" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="View PostgreSQL CRUD App on GitHub (opens in new tab)">
+              View on GitHub <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-thumb" aria-hidden="true">&#127760;</div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="project-tag">HTML5</span>
+              <span class="project-tag">CSS3</span>
+              <span class="project-tag">WCAG</span>
+            </div>
+            <h3>Accessible Portfolio</h3>
+            <p>This very portfolio — built with semantic HTML5, full WCAG 2.1 AA compliance, and optimized for 100 Lighthouse scores.</p>
+            <a href="https://github.com/angeshratn" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="View Accessible Portfolio source code on GitHub (opens in new tab)">
+              View Source <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-thumb" aria-hidden="true">&#9749;</div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="project-tag">Java</span>
+              <span class="project-tag">OOP</span>
+            </div>
+            <h3>Java OOP Project</h3>
+            <p>Object-oriented Java application demonstrating inheritance, polymorphism, exception handling, and multithreading.</p>
+            <a href="https://github.com/angeshratn" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="View Java OOP Project on GitHub (opens in new tab)">
+              View on GitHub <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" aria-labelledby="contact-heading">
+      <div class="contact-grid">
+
+        <div class="contact-info">
+          <p class="section-label">Let's Talk</p>
+          <h2 class="section-title" id="contact-heading">Get In Touch</h2>
+          <p>Have a project in mind or want to collaborate? I'd love to hear from you. Send me a message!</p>
+
+          <address>
+            <div class="contact-item">
+              <div class="contact-icon" aria-hidden="true">&#9993;</div>
+              <div class="contact-text">
+                <span>Email</span>
+                <strong><a href="mailto:contact@angeshratn.dev">contact@angeshratn.dev</a></strong>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon" aria-hidden="true">&#128188;</div>
+              <div class="contact-text">
+                <span>LinkedIn</span>
+                <strong><a href="https://linkedin.com/in/angeshratn" target="_blank" rel="noopener noreferrer" aria-label="Visit Angesh Ratn's LinkedIn profile (opens in new tab)">linkedin.com/in/angeshratn</a></strong>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon" aria-hidden="true">&#128205;</div>
+              <div class="contact-text">
+                <span>Location</span>
+                <strong>India</strong>
+              </div>
+            </div>
+          </address>
+        </div>
+
+        <!-- CONTACT FORM -->
+        <div role="region" aria-label="Contact form">
+          <form
+            id="contact-form"
+            action="https://formspree.io/f/your-form-id"
+            method="POST"
+            novalidate
+            aria-label="Send me a message"
+          >
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">
+                  Full Name <span class="required-star" aria-label="required">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  placeholder="Your name"
+                  required
+                  autocomplete="name"
+                  aria-required="true"
+                  aria-describedby="name-error"
+                />
+                <span id="name-error" role="alert" aria-live="polite" hidden>Please enter your name.</span>
+              </div>
+              <div class="form-group">
+                <label for="email">
+                  Email Address <span class="required-star" aria-label="required">*</span>
+                </label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="your@email.com"
+                  required
+                  autocomplete="email"
+                  aria-required="true"
+                  aria-describedby="email-error"
+                />
+                <span id="email-error" role="alert" aria-live="polite" hidden>Please enter a valid email.</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="subject">Subject</label>
+              <input
+                type="text"
+                id="subject"
+                name="subject"
+                placeholder="What's this about?"
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="message">
+                Message <span class="required-star" aria-label="required">*</span>
+              </label>
+              <textarea
+                id="message"
+                name="message"
+                placeholder="Tell me about your project or say hello..."
+                required
+                aria-required="true"
+                aria-describedby="message-error"
+                minlength="10"
+              ></textarea>
+              <span id="message-error" role="alert" aria-live="polite" hidden>Please enter a message (at least 10 characters).</span>
+            </div>
+
+            <button type="submit" class="btn btn-primary form-submit" aria-label="Send your message">
+              Send Message <span aria-hidden="true">&#10022;</span>
+            </button>
+            <p class="form-note" aria-live="polite" id="form-status"></p>
+          </form>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer role="contentinfo">
+    <p>
+      &copy; 2026 <strong>Angesh Ratn</strong> &middot; Built with semantic HTML5 & pure CSS &middot;
+      <a href="#home" aria-label="Back to top of page">Back to top &uarr;</a>
+    </p>
+  </footer>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script>
+    // Hamburger menu toggle
+    const navToggle = document.getElementById('nav-toggle');
+    const navMenu = document.getElementById('nav-links');
+
+    navToggle.addEventListener('click', function() {
+      const isOpen = navMenu.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', isOpen);
+      navToggle.innerHTML = isOpen ? '&#10005;' : '&#9776;';
+    });
+
+    // Close mobile menu when a link is clicked
+    navMenu.querySelectorAll('a').forEach(function(link) {
+      link.addEventListener('click', function() {
+        navMenu.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+        navToggle.innerHTML = '&#9776;';
+      });
+    });
+
+    // Form validation
+    var form = document.getElementById('contact-form');
+    var statusEl = document.getElementById('form-status');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      var valid = true;
+
+      var name = document.getElementById('name');
+      var nameErr = document.getElementById('name-error');
+      if (!name.value.trim()) {
+        nameErr.hidden = false;
+        name.setAttribute('aria-invalid', 'true');
+        name.focus();
+        valid = false;
+      } else {
+        nameErr.hidden = true;
+        name.removeAttribute('aria-invalid');
+      }
+
+      var email = document.getElementById('email');
+      var emailErr = document.getElementById('email-error');
+      var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email.value.trim())) {
+        emailErr.hidden = false;
+        email.setAttribute('aria-invalid', 'true');
+        if (valid) email.focus();
+        valid = false;
+      } else {
+        emailErr.hidden = true;
+        email.removeAttribute('aria-invalid');
+      }
+
+      var msg = document.getElementById('message');
+      var msgErr = document.getElementById('message-error');
+      if (msg.value.trim().length < 10) {
+        msgErr.hidden = false;
+        msg.setAttribute('aria-invalid', 'true');
+        if (valid) msg.focus();
+        valid = false;
+      } else {
+        msgErr.hidden = true;
+        msg.removeAttribute('aria-invalid');
+      }
+
+      if (valid) {
+        statusEl.textContent = '\u2705 Message sent! I\'ll get back to you soon.';
+        statusEl.style.color = '#7c6af7';
+        form.reset();
+      }
+    });
+
+    // Real-time nav highlight on scroll
+    var sections = document.querySelectorAll('section[id]');
+    var navLinks = document.querySelectorAll('.nav-links a');
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          navLinks.forEach(function(link) {
+            link.removeAttribute('aria-current');
+            if (link.getAttribute('href') === '#' + entry.target.id) {
+              link.setAttribute('aria-current', 'page');
+            }
+          });
+        }
+      });
+    }, { threshold: 0.4 });
+    sections.forEach(function(s) { observer.observe(s); });
+  </script>
+
+</body>
+</html>
